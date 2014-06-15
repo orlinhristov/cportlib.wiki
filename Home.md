@@ -5,7 +5,7 @@ This library manages parallel task execution in concurrent environment. It provi
 
 ### Main goals of the library
 * Must provide an easy to use interface for asynchronous task execution.
-* Must on first place work correctly and after that W
+* Must on first place work correctly. Performance comes after that.
 * Should be portable to the most popular compilers such as g++ (GCC), clang and VC++.
 * Should not use any other libraries except the C++ Standard Library.
 
