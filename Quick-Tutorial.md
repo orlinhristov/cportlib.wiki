@@ -67,7 +67,7 @@ This example below demonstrates how to schedule a task for asynchronous executio
         return 0;
     }
 
-###Canceling scheduled tasks
+###Canceling Scheduled Tasks
 
 Method _async()_ declared in class _task_scheduler_ will return unique identifier wrapped in _task_t_ object, if the task handler was successfully scheduled. Otherwise the return value is default initialized object of type _task_t_. Call _cancel()_ method passing task's identifier to cancel successfully scheduled task:
 
