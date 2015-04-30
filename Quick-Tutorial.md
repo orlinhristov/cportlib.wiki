@@ -1,6 +1,6 @@
 ### How to Schedule a Task for Asynchronous Execution
 
-Before we start I will explain the meaning of _Handler_ used in this tutorial. A _Handler_ is any callable object which could be invoked in the same manner as the function is. A Handler can be for example std::function, call wrapper created by std::bind, lambda function, pointer to a function, etc.
+Before we start I will explain the meaning of a _handler_ used in this tutorial. A _handler_ is any callable object which could be invoked in the same manner as the function is. For example _handlers_ are user defined function objects, std::function objects, call wrappers created by std::bind, lambda functions, pointers to a function, etc.
 
 To execute an asynchronous operation (task) we first need to instantiate a _completion_port_.  The _completion_port_ is responsible to invoke completion handlers (callbacks), once the corresponding task execution has finished. The completion handler is optional and in case it wasn’t provided, then an internal one is assigned. Invocation of ready completion handlers is initiated by calling of any of the _wait(), wait_one(), run(), run_one(), pull()_ or _pull_one()_ methods, members of this class. All these methods are thread-safe and could be called from more than one thread. Thus more than one ready completion handlers could be called simultaneously.
 
