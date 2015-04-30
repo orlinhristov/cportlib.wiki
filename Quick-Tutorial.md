@@ -52,7 +52,9 @@ This example below demonstrates how to schedule a task for asynchronous executio
             // completion handler
             [] (const generic_error& ge) {
                 if (ge) {
-                    std::cout << "Operation failed (" << ge.code() << ":" << ge.what() << ")" << std::endl; 
+                    std::cout << "Operation failed (" 
+                        << ge.code() << ":" << ge.what()
+                        << ")" << std::endl;
                 }
                 else {
                     std::cout << "Operation succeeded." << std::endl;
