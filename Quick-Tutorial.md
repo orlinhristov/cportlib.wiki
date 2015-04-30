@@ -27,7 +27,7 @@ The second step is to create an object of class _task_scheduler_, initialized wi
         return 0;
     }
 
-The Task handler accepts reference to a _generic_error_ object. This object is defined internally and passed to the handler when it is invoked. After the execution completes the same object is passed to the completion handler. Implementation of the task handler can use it to store the result of the execution.
+The task handler accepts reference to a _generic_error_ object. This object is defined internally and passed to the handler when it is invoked. After the execution completes the same object is passed to the completion handler. Implementation of the task handler can use it to store the result of the execution.
 
 This example below demonstrates how to schedule a task for asynchronous execution, providing callback handler:
 
