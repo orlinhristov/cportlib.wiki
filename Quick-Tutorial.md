@@ -83,7 +83,7 @@ Method _async()_ declared in class _task_scheduler_ will return unique identifie
         completion_port p;
 
         // initialize the task_scheduler object with one worker thread to
-        //  guarantee that the scheduled tasks will be executed in sequential order.  
+        // guarantee that the scheduled tasks will be executed in sequential order.  
         task_scheduler ts(p, 1);
 
         // schedule a task that will delay processing of the next one for a while.
