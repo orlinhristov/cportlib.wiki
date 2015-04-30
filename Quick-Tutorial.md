@@ -66,3 +66,52 @@ This example below demonstrates how to schedule a task for asynchronous executio
     
         return 0;
     }
+
+###Canceling scheduled tasks
+
+Method _async()_ declared in class _task_scheduler_ will return unique identifier wrapped in _task_t_ object, if the task handler was successfully scheduled. Otherwise the return value is default initialized object of type _task_t_. Call _cancel()_ method passing task's identifier to cancel successfully scheduled task:
+
+    #include <cport/completion_port.hpp>
+    #include <cport/task_scheduler.hpp>
+    #include <iostream>
+    #include <chrono>
+
+    int main()
+    {
+        using namespace cport;
+
+        completion_port p;
+
+        // initialize the task_scheduler object with one worker thread to
+        //  guarantee that the scheduled tasks will be executed in sequential order.  
+        task_scheduler ts(p, 1);
+
+        // schedule a task that will delay processing of the next one for a while.
+        ts.async([](generic_error&) { 
+            std::this_thread::sleep_for(std::chrono::seconds(1));
+        });
+
+        // schedule a task for asynchronous execution
+        task_t t = ts.async(
+            // task handler
+            [](generic_error&) { std::cout << "Hello, World!" << std::endl; }
+            ,    
+            // completion handler
+            [](const generic_error& e) {
+                if (e.code() == operation_aborted) {
+                    std::cout << "Task execution aborted." << std::endl;
+                }
+                else {
+                    std::cout << "Task execution complete." << std::endl;
+                }
+            }
+        );
+
+        // cancel the task
+        ts.cancel(t);
+
+        // wait for the completion handler to be called
+        p.wait();
+
+        return 0;
+    }
