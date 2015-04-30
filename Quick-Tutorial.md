@@ -115,3 +115,22 @@ Method _async()_ declared in class _task_scheduler_ will return unique identifie
 
         return 0;
     }
+
+###Guaranteeing Order of Execution
+
+There are two methods that will guarantee sequential order of task execution. The first one is to initialize the _task_scheduler_ object with one worker thread:
+
+    using namespace cport;
+    completion_port p;
+    task_scheduler ts(p, 1);
+
+Calling any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods of class _completion_port_ from one thread will guarantee sequential invocation of the corresponding completion handlers.
+
+The second method is to use _task_channel_ class which wraps around the _task_scheduler_ class. The _task_channel_  class provides an interface for task enqueuing and guarantees sequential order of task handlers and their completion handlers:
+
+    using namespace cport;
+    completion_port p;
+    task_scheduler ts(p);
+    cport::task_channel::shared_ptr tc(cport::task_channel::make_shared(ts));
+
+The order is guaranteed even if the _task_scheduler_ object is initialized to start multiple worker threads or despite the number of threads that will call any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods.
