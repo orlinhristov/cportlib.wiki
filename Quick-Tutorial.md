@@ -29,7 +29,7 @@ The second step is to create an object of class _task_scheduler_, initialized wi
 
 The Task handler accepts reference to a _generic_error_ object. This object is defined internally and passed to the handler when it is invoked. After the execution completes the same object is passed to the completion handler. Implementation of the task handler can use it to store the result of the execution.
 
-This example below demonstrates how to schedule a task for asynchronous execution, providing callback handler
+This example below demonstrates how to schedule a task for asynchronous execution, providing callback handler:
 
     #include <cport/completion_port.hpp>
     #include <cport/task_scheduler.hpp>
@@ -52,9 +52,8 @@ This example below demonstrates how to schedule a task for asynchronous executio
             // completion handler
             [] (const generic_error& ge) {
                 if (ge) {
-                    std::cout << "Operation failed (" 
-                        << ge.code() << ":" << ge.what()
-                        << ")" << std::endl;
+                    std::cout << "Operation failed (" << ge.code()
+                        << ":" << ge.what() << ")" << std::endl;
                 }
                 else {
                     std::cout << "Operation succeeded." << std::endl;
