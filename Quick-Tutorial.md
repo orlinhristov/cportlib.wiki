@@ -124,13 +124,13 @@ There are two methods that will guarantee sequential order of task execution. Th
     completion_port p;
     task_scheduler ts(p, 1);
 
-Calling any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods of class _completion_port_ from one thread will guarantee sequential invocation of the corresponding completion handlers.
+Calling any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods of class _completion_port_ from single thread will guarantee sequential invocation of the corresponding completion handlers.
 
 The second method is to use _task_channel_ class which wraps around the _task_scheduler_ class. The _task_channel_  class provides an interface for task enqueuing and guarantees sequential order of task handler execution and their completion handlers:
 
     using namespace cport;
     completion_port p;
     task_scheduler ts(p);
-    cport::task_channel::shared_ptr tc(cport::task_channel::make_shared(ts));
+    task_channel::shared_ptr tc(task_channel::make_shared(ts));
 
 The order is guaranteed no matter of the number, of workers started by _task_scheduler_ object or despite the number of threads that will call any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods.
