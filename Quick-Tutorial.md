@@ -1,3 +1,5 @@
+##Warning! This tutorial is process of development! It is incomplete and may contain errors!
+
 ### How to Schedule a Task for Asynchronous Execution
 
 Before we start I will explain the meaning of a _handler_ used in this tutorial. A _handler_ is any callable object which could be invoked in the same manner as the function is. For example _handlers_ are user-defined function objects, std::function objects, call wrappers created by std::bind, lambda functions, pointers to a function, etc.
