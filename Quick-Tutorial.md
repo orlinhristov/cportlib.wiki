@@ -120,7 +120,7 @@ Method _async()_ declared in class _task_scheduler_ will return unique identifie
 
 Note that the task can be canceled only if the handler isn't invoked yet. There are two ways to find out if the operation was canceled. The first one is to check the result of the _cancel()_ method. The other is to check the _generic_error_ code passed to the completion handler in case such was provided. In this case the error code will have _operation_aborted_ value.
 
-###Guaranteeing Order of Execution
+###Guaranteeing the Order of Execution
 
 There are two methods that will guarantee sequential order of task execution. The first one is to initialize the _task_scheduler_ object with one worker thread:
 
