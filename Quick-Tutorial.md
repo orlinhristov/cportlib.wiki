@@ -2,8 +2,13 @@
 
 ###Content:
 
-[[How to schedule a task for asynchronous execution|Quick-Tutorial#how-to-schedule-a-task-for-asynchronous-execution]]
-[[Canceling of scheduled tasks|Quick-Tutorial#canceling-of-scheduled-tasks]]
+* [[How to schedule a task for asynchronous execution.|Quick-Tutorial#how-to-schedule-a-task-for-asynchronous-execution]]
+
+* [[Canceling of scheduled tasks.|Quick-Tutorial#canceling-of-scheduled-tasks]]
+
+* [[Guaranteeing the order of execution.|Quick-Tutorial#guaranteeing-the-order-of-execution]]
+
+* [[Providing of user defined worker context.|Quick-Tutorial#providing-of-user-defined-worker-context]]
 
 ### How to Schedule a Task for Asynchronous Execution
 
