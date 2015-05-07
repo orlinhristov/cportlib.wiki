@@ -1,4 +1,4 @@
-##Warning! This tutorial is process of development! It is incomplete and may contain errors!
+##Warning! This tutorial is in process of development! It is incomplete and may contain errors!
 
 ### How to Schedule a Task for Asynchronous Execution
 
@@ -53,13 +53,10 @@ This example below demonstrates how to schedule a task for asynchronous executio
             },
             // completion handler
             [] (const generic_error& ge) {
-                if (ge) {
-                    std::cout << "Operation failed (" << ge.code()
-                        << ":" << ge.what() << ")" << std::endl;
-                }
-                else {
+                if (ge)
+                    std::cout << "Operation failed. << std::endl;
+                else
                     std::cout << "Operation succeeded." << std::endl;
-                }
             }
         );
     
@@ -68,6 +65,8 @@ This example below demonstrates how to schedule a task for asynchronous executio
     
         return 0;
     }
+
+Note that the exception-safety is not guaranteed by the library, if an exception has been thrown outside the task or completion handlers. It's users responsibility to provide "nothrow" handlers.
 
 ###Canceling Scheduled Tasks
 
