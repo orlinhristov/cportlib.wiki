@@ -118,7 +118,7 @@ Method _async()_ declared in class _task_scheduler_ will return unique identifie
         return 0;
     }
 
-Note that the task can be canceled only if the handler isn't invoked yet. If the task was canceled the completion handler will be invoked with _operation_aborted_error_ error.
+Note that the task can be canceled only if the handler isn't invoked yet. There are two ways to find out if the operation was canceled. The first one is to check the result of the _cancel()_ method. The other is to check the _generic_error_ code passed to the completion handler in case such was provided. In this case the error code will have _operation_aborted_ value.
 
 ###Guaranteeing Order of Execution
 
