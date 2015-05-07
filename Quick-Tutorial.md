@@ -68,7 +68,7 @@ This example below demonstrates how to schedule a task for asynchronous executio
 
 Note that the exception-safety is not guaranteed by the library, if an exception has been thrown outside the task or completion handlers. It's users responsibility to provide "nothrow" handlers.
 
-###Canceling Scheduled Tasks
+###Canceling of Scheduled Tasks
 
 Method _async()_ declared in class _task_scheduler_ will return unique identifier wrapped in _task_t_ object, if the task handler was successfully scheduled. Otherwise the return value is default initialized object of type _task_t_. Call _cancel()_ method, passing the task identifier to cancel successfully scheduled task handler:
 
@@ -137,3 +137,7 @@ The second method is to use _task_channel_ class which wraps around the _task_sc
     task_channel::shared_ptr tc(task_channel::make_shared(ts));
 
 The order is guaranteed regardless of the number, of workers started by _task_scheduler_ object and regardless of the number of threads that will call any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods. This method could be useful when you want to share same _task_scheduler_ between multiple _task_channel_ objects.
+
+###Providing of User-Defined Worker Context
+
+When the _task_scheduler_ class is instantiated it creates a pool of threads (workers) that execute task handlers. In some cases it's necessary to perform some initialization in each thread, so that the task will be executed in a specific context, required by the application. 
