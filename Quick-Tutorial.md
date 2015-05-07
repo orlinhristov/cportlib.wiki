@@ -157,7 +157,7 @@ When the _task_scheduler_ class is instantiated it creates a pool of threads (wo
         fn();
     }
 
-The function object passed to the context is the worker's entry point and must be called only once! The following is a user-defined context wrapped in a function object:
+The function object passed to the context is the worker's entry point and must be called only once! The next example uses user-defined context wrapped in a function object:
 
 	#include <cport/completion_port.hpp>
 	#include <cport/task_scheduler.hpp>
