@@ -2,8 +2,8 @@
 
 ###Content:
 
-1. [[How to schedule a task for asynchronous execution|Quick-Tutorial#how-to-schedule-a-task-for-asynchronous-execution]]
-2. [[Canceling of scheduled tasks|Quick-Tutorial#canceling-of-scheduled-tasks]]
+[[How to schedule a task for asynchronous execution|Quick-Tutorial#how-to-schedule-a-task-for-asynchronous-execution]]
+[[Canceling of scheduled tasks|Quick-Tutorial#canceling-of-scheduled-tasks]]
 
 ### How to Schedule a Task for Asynchronous Execution
 
