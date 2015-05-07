@@ -6,7 +6,7 @@
 
 * [[Canceling scheduled tasks.|Quick-Tutorial#canceling-scheduled-tasks]]
 
-* [[Guaranteeing the order of execution.|Quick-Tutorial#guaranteeing-the-order-execution]]
+* [[Guaranteeing the order of execution.|Quick-Tutorial#guaranteeing-the-order-of-execution]]
 
 * [[Providing user-defined worker context.|Quick-Tutorial#providing-user-defined-worker-context]]
 
