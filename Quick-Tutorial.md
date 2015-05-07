@@ -136,8 +136,8 @@ The second method is to use _task_channel_ class which wraps around the _task_sc
     task_scheduler ts(p);
     task_channel::shared_ptr tc(task_channel::make_shared(ts));
 
-The order is guaranteed regardless of the number, of workers started by _task_scheduler_ object and regardless of the number of threads that will call any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods. This method could be useful when you want to share same _task_scheduler_ between multiple _task_channel_ objects.
+The order is guaranteed regardless of the number, of workers started by the _task_scheduler_ object and regardless of the number of threads that will call any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods. This method could be useful when you want to share same _task_scheduler_ between multiple _task_channel_ objects.
 
 ###Providing of User-Defined Worker Context
 
-When the _task_scheduler_ class is instantiated it creates a pool of threads (workers) that execute task handlers. In some cases it's necessary to perform some initialization in each thread, so that the task will be executed in a specific context, required by the application. 
+When the _task_scheduler_ class is instantiated it creates a pool of threads (workers) that execute task handlers. In some cases it's necessary to perform some initialization in each thread, so that the task will be executed in a specific context, required by the application. To provide such a mechanism the _task_scheduler_ class has a constructor which accepts a user-defined worker context.
