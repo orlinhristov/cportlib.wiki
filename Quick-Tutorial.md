@@ -150,4 +150,83 @@ The order is guaranteed regardless of the number, of workers started by the _tas
 
 ###Providing User-Defined Worker Context
 
-When the _task_scheduler_ class is instantiated it creates a pool of threads (workers) that execute task handlers. In some cases it's necessary to perform some initialization in each thread, so that the task will be executed in a specific context, required by the application. To provide such a mechanism the _task_scheduler_ class has a constructor which accepts a user-defined worker context.
+When the _task_scheduler_ class is instantiated it creates a pool of threads (workers) that execute task handlers. In some cases it's necessary to perform some initialization in each thread, so that the task will be executed in a specific context, required by the application. To provide such a mechanism the _task_scheduler_ class has a constructor which accepts a user-defined worker context. The other versions of the constructor initialize the object using default context, which has the following signature:
+
+    inline void default_context(task_scheduler::worker_func_prototype fn)
+    {
+        fn();
+    }
+
+The function object passed to the context is the worker's entry point and must be called only once! The following is a user-defined context wrapped in a function object:
+
+	#include <cport/completion_port.hpp>
+	#include <cport/task_scheduler.hpp>
+	#include <iostream>
+	#include <mutex>
+	#include <thread>
+
+	class custom_worker_context
+	{
+	public:
+		explicit custom_worker_context(std::mutex& mtx)
+			: mtx_(mtx)
+		{
+		}
+
+		void operator()(task_scheduler::worker_func_prototype fn)
+		{
+			at_start();
+			fn();
+			at_exit();
+		}
+	private:
+		void at_start()
+		{
+			std::unique_lock<std::mutex> lock(mtx_);
+			std::cout << "Initializing worker thread (" 
+				<< std::this_thread::get_id() << ")" << std::endl;
+		}
+
+		void at_exit()
+		{
+			std::unique_lock<std::mutex> lock(mtx_);
+			std::cout << "Releasing worker thread (" 
+				<< std::this_thread::get_id() << ")" << std::endl;
+		}
+
+		std::mutex& mtx_;
+	};
+
+	int main()
+	{
+		std::mutex mtx;
+		
+		custom_worker_context ctxt(mtx);
+
+		completion_port p;
+		
+		// Initialize task_scheduler passing user-defined worker thread context
+		task_scheduler ts(p, std::ref(ctxt));
+
+		// schedule a task for asynhronous execution
+		ts.async(
+			// task handler
+			[](generic_error&) { 
+				std::unique_lock<std::mutex> lock(mtx);
+				std::cout << "Handler called in thread (" 
+						<< std::this_thread::get_id() << ")" << std::endl;
+			},
+			// completion handler
+			[](const generic_error&) { 
+				std::cout << "Operation complete." << std::endl;
+			}
+		);
+
+		// wait for the completion handler to be called
+		p.wait();
+
+		return 0;
+	}
+
+ 
+Note that the same context object will be called for each a worker, started by the scheduler.
