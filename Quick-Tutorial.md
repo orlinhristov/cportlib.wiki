@@ -8,7 +8,7 @@
 
 * [[Guaranteeing the order of execution.|Quick-Tutorial#guaranteeing-the-order-execution]]
 
-* [[Providing user defined worker context.|Quick-Tutorial#providing-of-user-defined-worker-context]]
+* [[Providing user-defined worker context.|Quick-Tutorial#providing-user-defined-worker-context]]
 
 ### How to Schedule a Task for Asynchronous Execution
 
