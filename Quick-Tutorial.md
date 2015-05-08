@@ -139,7 +139,7 @@ There are two methods that will guarantee sequential order of task execution. Th
 
 Calling any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods of class _completion_port_ from single thread will guarantee sequential invocation of the corresponding completion handlers.
 
-The second method is to use _task_channel_ class which wraps around the _task_scheduler_ class. The _task_channel_  class provides an interface for task enqueuing and guarantees sequential order of task handler execution and their completion handlers:
+The second method is to use the _task_channel_ class, which is a wrapper of class _task_scheduler_. It provides an interface for task enqueuing and guarantees sequential order of task handler execution and their completion handlers:
 
     using namespace cport;
     completion_port p;
@@ -229,4 +229,4 @@ The function object passed to the context is the worker's entry point and must b
 	}
 
  
-Note that the same context object will be called for each a worker, started by the scheduler.
+Note that the same context object will be called for each worker, started by the scheduler.
