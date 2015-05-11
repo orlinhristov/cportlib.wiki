@@ -1,7 +1,5 @@
 ##Warning! This tutorial is in process of development! It is incomplete and may contain errors!
 
-###Content:
-
 * [[How to schedule a task for asynchronous execution.|Quick-Tutorial#how-to-schedule-a-task-for-asynchronous-execution]]
 
 * [[Canceling scheduled tasks.|Quick-Tutorial#canceling-scheduled-tasks]]
@@ -9,6 +7,12 @@
 * [[Guaranteeing the order of execution.|Quick-Tutorial#guaranteeing-the-order-of-execution]]
 
 * [[Providing user-defined worker context.|Quick-Tutorial#providing-user-defined-worker-context]]
+
+###Installation and Project configuration
+
+Download the desired version of the cportlib and unpack it on your system. Current version is distributed header only library and requires macro CPORT_HEADER_ONLY_LIB to be declared in the projects, that will use it. If you are using 'clang' or 'gcc' compilers, then you have to add '-pthread' flag and to define 'c++11' the language standard in the projects, that will use it. For example:
+
+:~$ g++ "examples/async_call_example.cpp" -I "cportlib" -D "CPORT_HEADER_ONLY_LIB" -std=c++11 -pthread -Wall -o async_call_example
 
 ### How to Schedule a Task for Asynchronous Execution
 
