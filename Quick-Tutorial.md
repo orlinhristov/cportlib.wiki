@@ -1,8 +1,8 @@
 ##Warning! This tutorial is in process of development! It is incomplete and may contain errors!
 
-* [[Installation and Project configuration|Quick-Tutorial#installation-and-project-configuration]]
+* [[Installation and Project configuration.|Quick-Tutorial#installation-and-project-configuration]]
 
-* [[How to schedule a task for asynchronous execution.|Quick-Tutorial#how-to-schedule-a-task-for-asynchronous-execution]]
+* [[Scheduling a Task for Asynchronous Execution.|Quick-Tutorial#scheduling-a-task-for-asynchronous-execution]]
 
 * [[Canceling scheduled tasks.|Quick-Tutorial#canceling-scheduled-tasks]]
 
@@ -18,7 +18,7 @@ Download the desired version of the cportlib library and unpack it on your syste
     :~$ g++ "examples/async_call_example.cpp" -I "cportlib" -D "CPORT_HEADER_ONLY_LIB" -std=c++11 -pthread -Wall -o async_call_example
     
 
-### How to Schedule a Task for Asynchronous Execution
+###Scheduling a Task for Asynchronous Execution
 
 Before we start I will explain the meaning of a _handler_, used in this tutorial. A _handler_ is any callable object which could be invoked in the same manner as the function is. For example _handlers_ are user-defined function objects, std::function objects, call wrappers created by std::bind, lambda functions, pointers to a function, etc.
 
