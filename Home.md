@@ -12,6 +12,7 @@ This library manages parallel task processing in concurrent environment. It prov
 ### Tested compilers
 Linux:
 * GCC, C++11: 4.8.2
+* Clang 3.5
 
 Windows:
 * Visual C++ 12.0 (including Update 2)
