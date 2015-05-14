@@ -8,6 +8,8 @@
 
 * [[Guaranteeing the order of execution.|Quick-Tutorial#guaranteeing-the-order-of-execution]]
 
+* [[Waiting for task_channel to complete all enqueued tasks|Quick-Tutorial#waiting-for-task_channel-to-complete-all-enqueued-tasks]]
+
 * [[Providing user-defined worker context.|Quick-Tutorial#providing-user-defined-worker-context]]
 
 ###Installation and Project configuration
