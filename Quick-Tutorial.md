@@ -139,15 +139,15 @@ Note that the task can be canceled only if the handler isn't invoked yet. There 
 
 ###Guaranteeing the Order of Execution
 
-There are two methods that will guarantee sequential order of task execution. The first one is to initialize the _task_scheduler_ object with one worker thread:
+When created the _task_scheduler_ object will start as many worker threads as configured. Multiple workers provide concurrent environment which breaks the order of task execution. There are two methods that will guarantee sequential order of task execution. The first one is to initialize the _task_scheduler_ object with one worker thread:
 
     using namespace cport;
     completion_port p;
     task_scheduler ts(p, 1);
 
-Calling any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods of class _completion_port_ from single thread will guarantee sequential invocation of the corresponding completion handlers.
+To guarantee the order of corresponding completion handlers only one thread must call any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods of class _completion_port_.
 
-The second method is to use the _task_channel_ class, which is a wrapper of class _task_scheduler_. It provides an interface for task enqueuing and guarantees sequential order of task handler execution and their completion handlers:
+The second method is to use the _task_channel_ class. This class is a wrapper of class _task_scheduler_. It provides an interface for task enqueuing which guarantees that next enqueued task will not be processed until the completion handlers of the current one isn't invoked:
 
     using namespace cport;
     completion_port p;
