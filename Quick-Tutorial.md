@@ -156,6 +156,26 @@ The second method is to use the _task_channel_ class. This class is a wrapper of
 
 The order is guaranteed regardless of the number, of workers started by the _task_scheduler_ object and regardless of the number of threads that will call any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods. This method could be useful when you want to share same _task_scheduler_ between multiple _task_channel_ objects.
 
+###Waiting for task_channel to Complete All Enqueued Tasks
+
+The task_channel class doesn't provide a built-in mechanism to wait for the enqueued task to complete. This could be a problem if the channel was initialized using shared object of type _task_scheduler_. The function below implements a way to do that:
+
+    void wait(cport::task_channel::shared_ptr tc)
+    {
+        cport::util::event e;
+    
+        tc->enqueue_back(
+            // dummy task handler
+            [](cport::generic_error) {}
+            ,
+            // when the completion handler is invoked, release the thread blocked on wait()
+            [&](const cport::generic_error&) { e.notify_all(); }
+        );
+    
+        // block the calling thread until the completion handler is invoked
+        e.wait();
+    }
+
 ###Providing User-Defined Worker Context
 
 When the _task_scheduler_ class is instantiated it creates a pool of threads (workers) that execute task handlers. In some cases it's necessary to perform some initialization in each thread, so that the task will be executed in a specific context, required by the application. To provide such a mechanism the _task_scheduler_ class has a constructor which accepts a user-defined worker context. The other versions of the constructor initialize the object using default context, which has the following signature:
