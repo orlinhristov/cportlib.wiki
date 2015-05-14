@@ -139,7 +139,7 @@ Note that the task can be canceled only if the handler isn't invoked yet. There 
 
 ###Guaranteeing the Order of Execution
 
-When created the _task_scheduler_ object will start as many worker threads as configured. Multiple workers provide concurrent environment which breaks the order of task execution. There are two methods that will guarantee sequential order of task execution. The first one is to initialize the _task_scheduler_ object with one worker thread:
+When created, the _task_scheduler_ object will start as many worker threads as configured. Multiple workers provide concurrent environment which breaks the order of task execution. There are two methods that will guarantee sequential order of task execution. The first one is to initialize the _task_scheduler_ object with one worker thread:
 
     using namespace cport;
     completion_port p;
