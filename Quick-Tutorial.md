@@ -88,7 +88,7 @@ Note that the exception-safety is not guaranteed by the library, if an exception
 
 ###Canceling Scheduled Tasks
 
-The _async()_ method declared in class _task_scheduler_ returns unique identifier, wrapped in _task_t_ object. To cancel a task call _cancel()_ method, passing that task identifier:
+The _async()_ method declared in class _task_scheduler_ returns unique identifier, wrapped in a _task_t_ object. To cancel a task call _cancel()_ method, passing that task identifier:
 
     #include <cport/completion_port.hpp>
     #include <cport/task_scheduler.hpp>
