@@ -160,7 +160,7 @@ The order is guaranteed regardless of the number, of workers started by the _tas
 
 ###Waiting for task_channel to Complete All Enqueued Tasks
 
-The task_channel class doesn't provide a built-in mechanism to wait for the enqueued task to complete. This could be a problem if the channel was initialized using shared object of type _task_scheduler_. The function below implements a way to do that:
+The _task_channel_ class doesn't provide a built-in mechanism to wait for the enqueued tasks to complete. This could be a problem if the _task_scheduler_ object was shared between multiple channels. The function below implements a way to do that:
 
     void wait(cport::task_channel::shared_ptr tc)
     {
