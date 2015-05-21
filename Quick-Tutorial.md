@@ -14,7 +14,7 @@
 
 ###Installation and Project configuration
 
-Download the desired version of the cportlib library and unpack it on your system. Current version is distributed as header only library and requires macro CPORT_HEADER_ONLY_LIB to be declared in the projects, that will use it. If you are using 'clang' or 'gcc' compilers, then you have to add '-pthread' flag and to define 'c++11' language standard in the projects, that will use it. For example:
+Download the desired version of the cportlib and unpack it on your system. Current version is distributed as header only library and requires macro CPORT_HEADER_ONLY_LIB to be declared in the projects, that will use it. If you are using Clang or GCC compilers, then you have to add '-pthread' flag and to define 'c++11' language standard in those projects. For example:
 
     
     :~$ g++ "examples/async_call_example.cpp" -I "cportlib" -D "CPORT_HEADER_ONLY_LIB" -std=c++11 -pthread -Wall -o async_call_example
