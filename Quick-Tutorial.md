@@ -22,11 +22,11 @@ Download the desired version of the cportlib library and unpack it on your syste
 
 ###Scheduling a Task for Asynchronous Execution
 
-Before we start I will explain the meaning of a _handler_, used in this tutorial. A _handler_ is any callable object which could be invoked in the same manner as the function is. For example _handlers_ are user-defined function objects, std::function objects, call wrappers created by std::bind, lambda functions, pointers to a function, etc.
+Before we start I will explain the meaning of a _handler_, used in this tutorial. A _handler_ is any callable object which could be invoked in the same manner as the function is. For example _handlers_ are user-defined function objects, std::function objects, call wrappers created by std::bind, lambda functions, pointers to  functions, etc.
 
 To execute an asynchronous operation (task) we first need to crate an object of class _completion_port_. The _completion_port_ is responsible to invoke completion handlers (callbacks), once the corresponding task execution has finished. The completion handler is optional. In case it wasn't provided by the user, then an internal one is assigned. Invocation of ready completion handlers is initiated by calling any of the _wait(), wait_one(), run(), run_one(), pull()_ or _pull_one()_ methods. All these methods are thread-safe and could be called from more than one thread. Thus more than one ready completion handlers could be called simultaneously.
 
-The second step is to create an object of class _task_scheduler_, initialized with the instance of the _completion_port_. Once the _task_scheduler_ object is created, we can call _async()_ method to schedule a task as shown in the next example:
+The second step is to create an object of class _task_scheduler_, initialized with the instance of the _completion_port_. Once the _task_scheduler_ object is created, we can call _async()_ method to schedule a task as it's shown in the next example:
 
     #include <cport/completion_port.hpp>
     #include <cport/task_scheduler.hpp>
@@ -51,7 +51,7 @@ The second step is to create an object of class _task_scheduler_, initialized wi
 
 The task handler accepts reference to a _generic_error_ object. This object is defined internally and passed to the handler when the last one is invoked. After the execution completes the same object is passed to the completion handler. Implementation of the task handler can use it to store the result of the execution.
 
-This example below demonstrates how to schedule a task for asynchronous execution, providing callback handler:
+The example below demonstrates how to schedule a task for asynchronous execution, providing callback handler:
 
     #include <cport/completion_port.hpp>
     #include <cport/task_scheduler.hpp>
@@ -149,7 +149,7 @@ When created, the _task_scheduler_ object will start as many worker threads as c
 
 To guarantee the order of invocation, of the corresponding completion handlers, only one thread must call any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods, provided by class _completion_port_.
 
-The second method is to use the _task_channel_ class. This class is a wrapper of _task_scheduler_. It provides an interface for task enqueuing, which guarantees that last enqueued task will not be processed until the completion handler of the previous one wasn't invoked:
+The second method is to use the _task_channel_ class. This class is a wrapper of _task_scheduler_. It provides an interface for task enqueuing, which guarantees that the last enqueued task will not be processed until the completion handler of the previous one is invoked:
 
     using namespace cport;
     completion_port p;
