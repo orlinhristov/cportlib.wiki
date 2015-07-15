@@ -22,9 +22,9 @@ Download the desired version of the cportlib and unpack it on your system. Curre
 
 ###Scheduling a Task for Asynchronous Execution
 
-Before we start I will explain the meaning of a _handler_, used in this tutorial. A _handler_ is any callable object which could be invoked in the same manner as the function is. For example _handlers_ are user-defined function objects, std::function objects, call wrappers created by std::bind, lambda functions, pointers to  functions, etc.
+Before we start let me explain the term _handler_, in this tutorial. A _handler_ is any callable object which could be invoked in the same manner as the function is. For example _handlers_ are user-defined function objects, std::function objects, call wrappers created by std::bind, lambda functions, pointers to  functions, etc.
 
-To execute an asynchronous operation (task) we first need to crate an object of class _completion_port_. The _completion_port_ is responsible to invoke completion handlers (callbacks), once the corresponding task execution has finished. The completion handler is optional. In case it wasn't provided by the user, then an internal one is assigned. Invocation of ready completion handlers is initiated by calling any of the _wait(), wait_one(), run(), run_one(), pull()_ or _pull_one()_ methods. All these methods are thread-safe and could be called from more than one thread. Thus more than one ready completion handlers could be called simultaneously.
+To execute an asynchronous operation (task) you first need to crate an object of class _completion_port_. The _completion_port_ is responsible to invoke completion handlers (callbacks), once the corresponding task execution has finished. The completion handler is optional. In case it was not provided by the user, then an internal one is assigned. Invocation of ready completion handlers is initiated by calling any of the _wait(), wait_one(), run(), run_one(), pull()_ or _pull_one()_ methods. All these methods are thread-safe and could be called from more than one thread. Thus more than one ready completion handlers could be called simultaneously.
 
 The second step is to create an object of class _task_scheduler_, initialized with the instance of the _completion_port_. Once the _task_scheduler_ object is created, we can call _async()_ method to schedule a task as it's shown in the next example:
 
