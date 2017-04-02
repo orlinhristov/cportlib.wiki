@@ -1,4 +1,3 @@
-##Warning! This tutorial is in process of development! It is incomplete and may contain errors!
 
 * [[Installation and Project configuration.|Quick-Tutorial#installation-and-project-configuration]]
 
