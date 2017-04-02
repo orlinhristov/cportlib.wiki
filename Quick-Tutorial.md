@@ -19,7 +19,7 @@ Download the desired version of the cportlib and unpack it on your system. Curre
     :~$ g++ "examples/async_call_example.cpp" -I "cportlib" -D "CPORT_HEADER_ONLY_LIB" -std=c++11 -pthread -Wall -o async_call_example
     
 
-###Scheduling a Task for Asynchronous Execution
+### Scheduling a Task for Asynchronous Execution
 
 Before we start let me explain the term _handler_, in this tutorial. A _handler_ is any callable object which could be invoked in the same manner as the function is. For example _handlers_ are user-defined function objects, std::function objects, call wrappers created by std::bind, lambda functions, pointers to  functions, etc.
 
@@ -87,7 +87,7 @@ The example below demonstrates how to schedule a task for asynchronous execution
 
 Note that the exception-safety is not guaranteed by the library, if an exception has been thrown outside the task or completion handlers. It's users responsibility to provide "nothrow" handlers.
 
-###Canceling Scheduled Tasks
+### Canceling Scheduled Tasks
 
 The _async()_ method declared in class _task_scheduler_ returns unique identifier, wrapped in a _task_t_ object. To cancel a task call _cancel()_ method, passing that identifier:
 
@@ -138,7 +138,7 @@ The _async()_ method declared in class _task_scheduler_ returns unique identifie
 
 Note that the task can be canceled only if the handler isn't invoked yet. There are two ways to find out if the operation was canceled. The first one is to check the result of the _cancel()_ method. The other is to check the _generic_error_ code passed to the completion handler in case such was provided. In this case the error code will have _operation_aborted_ value.
 
-###Guaranteeing the Order of Execution
+### Guaranteeing the Order of Execution
 
 When created, the _task_scheduler_ object will start as many worker threads as configured. Multiple workers provide concurrent environment which breaks the order of task execution. There are two methods that will guarantee  the FIFO principe. The first one is to initialize the _task_scheduler_ object with one worker thread:
 
@@ -157,7 +157,7 @@ The second method is to use the _task_channel_ class. This class is a wrapper of
 
 The order is guaranteed regardless of the number, of workers started by the _task_scheduler_ object and regardless of the number, of threads that will call any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods. This method could be useful when you want to share same _task_scheduler_ between multiple _task_channel_ objects.
 
-###Waiting for task_channel to Complete All Enqueued Tasks
+### Waiting for task_channel to Complete All Enqueued Tasks
 
 The _task_channel_ class doesn't provide a built-in mechanism to wait for the enqueued tasks to complete. This could be a problem if the _task_scheduler_ object was shared between multiple channels. The function below implements a way to do that:
 
@@ -177,7 +177,7 @@ The _task_channel_ class doesn't provide a built-in mechanism to wait for the en
         e.wait();
     }
 
-###Providing User-Defined Worker Context
+### Providing User-Defined Worker Context
 
 When the _task_scheduler_ class is instantiated it creates a pool of threads (workers) that execute task handlers. In some cases it's necessary to perform some initialization in each thread, so that the task will be executed in a specific context, required by the application. To provide such a mechanism the _task_scheduler_ class has a constructor which accepts a user-defined worker context. The other versions of the constructor initialize the object using default context, which has the following signature:
 
