@@ -153,7 +153,7 @@ The second method is to use the _task_channel_ class. This class is a wrapper of
     using namespace cport;
     completion_port p;
     task_scheduler ts(p);
-    task_channel::shared_ptr tc(task_channel::make_shared(ts));
+    task_channel::shared_ptr tc = task_channel::make_shared(ts);
 
 The order is guaranteed regardless of the number, of workers started by the _task_scheduler_ object and regardless of the number, of threads that will call any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods. This method could be useful when you want to share same _task_scheduler_ between multiple _task_channel_ objects.
 
