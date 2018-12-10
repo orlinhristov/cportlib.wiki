@@ -17,3 +17,5 @@ Linux:
 Windows:
 * Visual C++ 12.0 (including Update 2)
 * GCC (MinGW 4.8.2)
+
+Go to [Quick-Tutorial](https://github.com/orlinhristov/cportlib/wiki/Quick-Tutorial)
