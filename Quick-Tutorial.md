@@ -148,7 +148,7 @@ When created, the _task_scheduler_ object will start as many worker threads as c
 
 To guarantee the order of invocation, of the corresponding completion handlers, only one thread must call any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods, provided by class _completion_port_.
 
-The second method is to use the _task_channel_ class. This class is a wrapper of _task_scheduler_. It provides an interface for task enqueuing, which guarantees that the last enqueued task will not be processed until the completion handler of the previous one is invoked:
+The second method is to use the _task_channel_ class. This class is a wrapper of _task_scheduler_. It provides an interface for task enqueuing, which guarantees that the next enqueued task will not be processed until the completion handler of the previous one is invoked:
 
     using namespace cport;
     completion_port p;
