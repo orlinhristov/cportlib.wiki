@@ -140,13 +140,13 @@ Note that the task can be canceled only if the handler isn't invoked yet. There 
 
 ### Guaranteeing the Order of Execution
 
-When created, the _task_scheduler_ object will start as many worker threads as configured. Multiple workers provide concurrent environment which breaks the order of task execution. There are two methods that will guarantee  the FIFO principe. The first one is to initialize the _task_scheduler_ object with one worker thread:
+When created, the _task_scheduler_ object will start as many worker threads as configured. Multiple workers provide concurrent environment which breaks the order of task execution. However, in some situations we may need to guarantee that some tasks are executed sequentially There are two methods that will guarantee the FIFO principle. The first one is to initialize the _task_scheduler_ object with one worker thread:
 
     using namespace cport;
     completion_port p;
     task_scheduler ts(p, 1);
 
-To guarantee the order of invocation, of the corresponding completion handlers, only one thread must call any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods, provided by class _completion_port_.
+To guarantee the order of invocation, of the corresponding completion handlers, only one thread must call any of the _wait()_, _wait_one()_, _run()_, _run_one()_, _pull()_ or _pull_one()_ methods, provided by class _completion_port_. The problem here is that we will need to use separate _task_scheduler_ and _completion_port_ every time we need canalize a a separate group of tasks.
 
 The second method is to use the _task_channel_ class. This class is a wrapper of _task_scheduler_. It provides an interface for task enqueuing, which guarantees that the next enqueued task will not be processed until the completion handler of the previous one is invoked:
 
@@ -159,7 +159,7 @@ The order is guaranteed regardless of the number, of workers started by the _tas
 
 ### Waiting for task_channel to Complete All Enqueued Tasks
 
-The _task_channel_ class doesn't provide a built-in mechanism to wait for the enqueued tasks to complete. This could be a problem if the _task_scheduler_ object was shared between multiple channels. The function below implements a way to do that:
+The _task_channel_ class doesn't provide a built-in mechanism to wait for the enqueued tasks to complete. This could be a problem if the _task_scheduler_ object was shared between multiple channels or the _completion_port_ used to initialize the scheduler is shared between multiple ones. The better approach would be to implement a separate function that does the following:
 
     void wait(cport::task_channel::shared_ptr tc)
     {
